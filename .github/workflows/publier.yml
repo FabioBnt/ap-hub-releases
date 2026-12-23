@@ -1,0 +1,74 @@
+# Signe et publie les paquets déposés dans FabioBnt/ap-hub-paquets.
+# Lancé à la main ; la clé n'est lisible qu'après l'accord de Fabio (environnement « publication »).
+# Claude ne doit pas avoir accès à ce dépôt : son accès GitHub agit au nom de Fabio, il pourrait donner cet accord.
+# Aucune action tierce ici, pour que rien d'autre que l'outil de signature de Tauri n'approche la clé.
+name: Publier
+on:
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: "Essai : tout faire, sauf mettre en ligne"
+        type: boolean
+        default: false
+permissions: {}
+concurrency: publier
+env:
+  MODE: ${{ inputs.essai && 'essai' || 'publier' }}
+jobs:
+  verifier:
+    name: Vérifier les paquets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      paquets: ${{ steps.paquets.outputs.commit }}
+    steps:
+      - run: git clone -q "https://github.com/$GITHUB_REPOSITORY" robot && git -C robot checkout -q "$GITHUB_SHA"
+      - id: paquets
+        run: |
+          git clone -q -c core.symlinks=false --depth 1 https://github.com/FabioBnt/ap-hub-paquets paquets
+          echo "commit=$(git -C paquets rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - run: node robot/.github/publier/publier.mjs verifier paquets "$MODE"
+
+  publier:
+    name: Signer et publier
+    needs: verifier
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: publication
+    permissions:
+      contents: write
+    env:
+      PAQUETS: ${{ needs.verifier.outputs.paquets }}
+    steps:
+      - run: git clone -q "https://github.com/$GITHUB_REPOSITORY" robot && git -C robot checkout -q "$GITHUB_SHA"
+      - name: Reprendre exactement les paquets vérifiés
+        run: |
+          git init -q paquets
+          git -C paquets config core.symlinks false
+          git -C paquets fetch -q --depth 1 https://github.com/FabioBnt/ap-hub-paquets "$PAQUETS"
+          git -C paquets checkout -q FETCH_HEAD
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: robot/.github/publier
+      - name: Signer
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.CLE_AP_HUB }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
+        run: |
+          [ -n "$TAURI_SIGNING_PRIVATE_KEY" ] || { echo "::error::Le secret CLE_AP_HUB manque dans l'environnement « publication »"; exit 1; }
+          TAURI_SIGNING_PRIVATE_KEY=$(tr -d '[:space:]' <<< "$TAURI_SIGNING_PRIVATE_KEY") # un retour à la ligne collé avec la clé la rend illisible
+          for f in paquets/*.exe paquets/*.rpm; do
+            [ -f "$f" ] || continue
+            version=$(basename "$f" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
+            robot/.github/publier/node_modules/.bin/tauri signer sign --app-version "$version" "$f" > /dev/null
+          done
+      - run: node robot/.github/publier/publier.mjs latest paquets
+      - name: Mettre en ligne
+        if: ${{ !inputs.essai }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: paquets
+        run: |
+          version=$(node -p 'JSON.parse(require("fs").readFileSync("latest.json", "utf8")).version')
+          files=(ap-hub_*.exe)
+          for f in ap-hub-*.rpm; do [ -f "$f" ] && files+=("$f"); done
+          gh release create "v$version" "${files[@]}" latest.json --repo "$GITHUB_REPOSITORY" --title "AP Hub $version" --notes-file nouveautes.txt
