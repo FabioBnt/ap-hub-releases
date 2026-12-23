@@ -71,7 +71,7 @@ jobs:
             fi
             $discret npx tauri build --bundles nsis "${options[@]}"
             cp "src-tauri/target/release/bundle/nsis/AP Hub_${version}_x64-setup.exe" "../sortie/ap-hub_${version}_x64-setup.exe"
-            cp nouveautes.txt ../sortie/
+            node scripts/nouveautes.mjs ../sortie/nouveautes.txt
           else
             $discret npx tauri build --bundles rpm
             cp src-tauri/target/release/bundle/rpm/*.rpm "../sortie/ap-hub-${version}.x86_64.rpm"
