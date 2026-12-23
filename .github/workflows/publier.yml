@@ -1,52 +1,121 @@
-# Signe et publie les paquets déposés dans FabioBnt/ap-hub-paquets.
-# Lancé à la main ; la clé n'est lisible qu'après l'accord de Fabio (environnement « publication »).
-# Claude ne doit pas avoir accès à ce dépôt : son accès GitHub agit au nom de Fabio, il pourrait donner cet accord.
-# Aucune action tierce ici, pour que rien d'autre que l'outil de signature de Tauri n'approche la clé.
+# Signe et publie AP Hub, lancé à la main seulement.
+# Les paquets viennent de la branche « a-publier » (déposés par Claude), ou sont construits ici depuis le code privé.
+# La clé n'est lisible qu'après l'accord de Fabio (environnement « publication »).
+# Claude ne lance ni n'approuve jamais cette action.
 name: Publier
 on:
   workflow_dispatch:
     inputs:
+      construire:
+        description: "Construire sur GitHub (sinon : fichiers déposés par Claude)"
+        type: boolean
+        default: false
       essai:
         description: "Essai : tout faire, sauf mettre en ligne"
         type: boolean
         default: false
 permissions: {}
 concurrency: publier
-env:
-  MODE: ${{ inputs.essai && 'essai' || 'publier' }}
+defaults:
+  run:
+    shell: bash
 jobs:
+  construire:
+    name: Construire
+    if: ${{ inputs.construire }}
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps: # pas de cache : ici, n'importe qui pourrait le lire
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { path: robot, persist-credentials: false }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: FabioBnt/ap-hub
+          ref: main
+          path: code
+          ssh-key: ${{ secrets.LECTURE_AP_HUB }}
+          persist-credentials: false
+      - if: runner.os == 'Linux'
+        run: |
+          robot/.github/publier/discret.sh sudo apt-get update
+          robot/.github/publier/discret.sh sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev libayatana-appindicator3-dev
+      - name: Vérifier et tester
+        working-directory: code
+        run: |
+          discret=../robot/.github/publier/discret.sh
+          $discret npm ci
+          $discret npm run check
+          $discret npm test
+          $discret cargo test --manifest-path src-tauri/Cargo.toml
+      - name: Construire
+        working-directory: code
+        run: |
+          discret=../robot/.github/publier/discret.sh
+          version=$(node -p 'require("./src-tauri/tauri.conf.json").version')
+          mkdir ../sortie
+          if [ "$RUNNER_OS" = Windows ]; then
+            # Le kit Discord ne peut pas être partagé seul : repris de la version en ligne, si elle l'a.
+            curl -fsSL https://github.com/FabioBnt/ap-hub-releases/releases/latest/download/latest.json -o ../latest.json
+            curl -fsSL "$(node -p 'require("../latest.json").platforms["windows-x86_64"].url')" -o ../precedent.exe
+            $discret 7z x -y -o../discord ../precedent.exe
+            options=()
+            if [ -f ../discord/discord_partner_sdk.dll ]; then
+              echo '96844824070e933c4c5da5a61eda2c9e647877a2ef6eea95f2acac06236730f2 *../discord/discord_partner_sdk.dll' | sha256sum -c -
+              echo '{"bundle":{"resources":{"../../discord/discord_partner_sdk.dll":"discord_partner_sdk.dll","../../discord/discord-license-notices.txt":"discord-license-notices.txt"}}}' > ../discord.json
+              options=(--config ../discord.json)
+            else
+              echo '**Windows : sans la liste des amis Discord, la version en ligne ne l'"'"'a pas.**' >> "$GITHUB_STEP_SUMMARY"
+            fi
+            $discret npx tauri build --bundles nsis "${options[@]}"
+            cp "src-tauri/target/release/bundle/nsis/AP Hub_${version}_x64-setup.exe" "../sortie/ap-hub_${version}_x64-setup.exe"
+            cp nouveautes.txt ../sortie/
+          else
+            $discret npx tauri build --bundles rpm
+            cp src-tauri/target/release/bundle/rpm/*.rpm "../sortie/ap-hub-${version}.x86_64.rpm"
+          fi
+          echo "$RUNNER_OS : construit depuis le commit $(git rev-parse --short HEAD) d'ap-hub." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: "construit-${{ runner.os }}", path: sortie, if-no-files-found: error, retention-days: 5 }
+
   verifier:
     name: Vérifier les paquets
+    needs: construire
+    if: ${{ !cancelled() && (needs.construire.result == 'success' || needs.construire.result == 'skipped') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    outputs:
-      paquets: ${{ steps.paquets.outputs.commit }}
     steps:
-      - run: git clone -q "https://github.com/$GITHUB_REPOSITORY" robot && git -C robot checkout -q "$GITHUB_SHA"
-      - id: paquets
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { path: robot, persist-credentials: false }
+      - if: ${{ !inputs.construire }}
+        name: Prendre les fichiers déposés
         run: |
-          git clone -q -c core.symlinks=false --depth 1 https://github.com/FabioBnt/ap-hub-paquets paquets
-          echo "commit=$(git -C paquets rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - run: node robot/.github/publier/publier.mjs verifier paquets "$MODE"
+          git clone -q -c core.symlinks=false --depth 1 --branch a-publier "https://github.com/$GITHUB_REPOSITORY" paquets
+          rm -rf paquets/.git
+      - if: ${{ inputs.construire }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { pattern: construit-*, merge-multiple: true, path: paquets }
+      - run: node robot/.github/publier/publier.mjs verifier paquets ${{ inputs.essai && 'essai' || '' }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        # ce qui est approuvé est exactement ce qui sera signé
+        with: { name: paquets, path: paquets, if-no-files-found: error, retention-days: 5 }
 
   publier:
     name: Signer et publier
     needs: verifier
+    if: ${{ !cancelled() && needs.verifier.result == 'success' }} # sinon sauté dès que « Construire » l'est
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: publication
     permissions:
       contents: write
-    env:
-      PAQUETS: ${{ needs.verifier.outputs.paquets }}
     steps:
-      - run: git clone -q "https://github.com/$GITHUB_REPOSITORY" robot && git -C robot checkout -q "$GITHUB_SHA"
-      - name: Reprendre exactement les paquets vérifiés
-        run: |
-          git init -q paquets
-          git -C paquets config core.symlinks false
-          git -C paquets fetch -q --depth 1 https://github.com/FabioBnt/ap-hub-paquets "$PAQUETS"
-          git -C paquets checkout -q FETCH_HEAD
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { path: robot, persist-credentials: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: paquets, path: paquets }
       - run: npm ci --ignore-scripts --no-audit --no-fund
         working-directory: robot/.github/publier
       - name: Signer
