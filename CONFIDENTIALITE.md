@@ -1,0 +1,53 @@
+# Confidentialité d'AP Hub
+
+Mise à jour : 23 décembre 2026.
+
+AP Hub est un logiciel gratuit, fait par [FabioBnt](https://github.com/FabioBnt). C'est un projet de fan non officiel : il n'est lié ni à Archipelago, ni à Discord.
+
+**En bref : AP Hub n'a ni compte ni serveur. Le développeur ne reçoit aucune donnée sur toi. Rien n'est vendu, et il n'y a ni publicité ni mesure d'audience.**
+
+## Amis Discord
+
+Cette fonction est facultative. Tant que tu ne cliques pas sur « Se connecter avec Discord », AP Hub ne demande rien à ton compte. Elle est réservée aux personnes d'au moins 13 ans, ou de l'âge minimum pour utiliser Discord dans leur pays s'il est plus élevé.
+
+Si tu te connectes, AP Hub lit sur ton PC :
+
+- ton pseudo et ta photo de profil Discord ;
+- la liste de tes amis Discord : identifiant, pseudo, photo de profil et état (en ligne, absent, ne pas déranger, hors ligne) ;
+- la partie que tes amis affichent avec AP Hub : le jeu et l'avancement.
+
+Ces informations servent uniquement à afficher ta liste d'amis. Elles viennent directement de Discord et ne sont transmises à personne. La liste n'est pas enregistrée dans un fichier : elle disparaît quand tu fermes AP Hub. Les photos peuvent rester un moment dans le cache d'affichage, comme dans un navigateur.
+
+AP Hub ne lit pas tes messages et ne demande pas ton adresse e-mail.
+
+**Ce qui est gardé :** un jeton de connexion, sur ton PC, pour ne pas te redemander l'accès à chaque démarrage. Sous Windows, il est chiffré avec ta session. AP Hub n'a jamais ton mot de passe Discord.
+
+## Ta partie sur ton profil Discord
+
+Quand tu joues, AP Hub peut montrer sur ton profil Discord le nom du jeu, ton avancement et depuis quand tu joues. Les personnes qui peuvent voir ton activité sur Discord le voient. L'adresse de la partie, ton nom de joueur et le mot de passe n'y figurent jamais. Un bouton vers la page de la room n'apparaît que si tu l'actives.
+
+Tu peux couper cet affichage dans AP Hub, dans « Réglages ».
+
+## Supprimer tes données
+
+Tu peux le faire toi-même, à tout moment :
+
+1. Dans « Amis Discord », clique sur « Se déconnecter de Discord ». Le jeton est supprimé de ton PC et AP Hub demande à Discord de l'annuler.
+2. Tu peux aussi retirer l'accès depuis Discord : « Paramètres utilisateur », puis « Applications autorisées ».
+
+Le développeur ne possède aucune copie de tes données, il n'a donc rien d'autre à effacer. Pour une question ou une demande de modification ou de suppression, [ouvre une demande ici](https://github.com/FabioBnt/ap-hub-releases/issues). Cette page est publique : n'y écris rien de personnel.
+
+## Le reste d'AP Hub
+
+Tes parties, réglages, fichiers joueurs, profil et succès restent sur ton PC, et dans le dossier de copie si tu en choisis un.
+
+Pour fonctionner, AP Hub se connecte directement à d'autres services, qui voient alors ton adresse IP, comme quand tu visites un site :
+
+- le serveur Archipelago de ta partie, qui reçoit ton nom de joueur, et archipelago.gg si la partie y est hébergée ;
+- GitHub et les sites qui hébergent les mondes, les trackers et les outils que tu télécharges, ainsi que les mises à jour d'AP Hub ;
+- Wikipédia pour les jaquettes, que tu peux couper dans « Réglages », et le wiki d'Archipelago ;
+- Discord, si tu utilises les fonctions ci-dessus. Ses propres règles s'appliquent : [politique de confidentialité de Discord](https://discord.com/privacy).
+
+## Changements
+
+Si AP Hub traite un jour d'autres données, cette page sera mise à jour avant. Son [historique](https://github.com/FabioBnt/ap-hub-releases/commits/main/CONFIDENTIALITE.md) est public.
