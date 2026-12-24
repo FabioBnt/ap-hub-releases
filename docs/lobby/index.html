@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rejoindre un lobby AP Hub</title>
+<meta name="description" content="Ce lien ouvre AP Hub dans le bon lobby.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="Rejoins un lobby AP Hub">
+<meta property="og:description" content="Ouvre AP Hub et retrouve les joueurs de la prochaine partie Archipelago.">
+<meta property="og:image" content="https://fabiobnt.github.io/ap-hub-releases/lobby/icone.png">
+<meta name="theme-color" content="#f2b544">
+<link rel="icon" href="icone.png">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0f1a24; color: #e8f0f2; font: 16px/1.5 system-ui, sans-serif; }
+  main { box-sizing: border-box; width: min(480px, 100% - 32px); margin: 16px; padding: 32px; background: #142330; border: 1px solid #213648; border-radius: 12px; }
+  img { display: block; width: 72px; height: 72px; image-rendering: pixelated; }
+  h1 { margin: 16px 0 8px; font-size: 24px; }
+  p { margin: 0 0 16px; }
+  .code { font-size: 24px; font-weight: 700; letter-spacing: .06em; user-select: all; }
+  .open, button { display: inline-block; margin: 0 8px 8px 0; padding: 10px 18px; border: 1px solid #2f4a60; border-radius: 8px; background: #1a2d3c; color: inherit; font: 600 16px system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+  .open { background: #f2b544; border-color: #f2b544; color: #2a1a03; }
+  .help { margin: 16px 0 0; padding-top: 16px; border-top: 1px solid #213648; color: #a3b6c3; font-size: 14px; }
+  .help a { color: #5fd0bb; }
+  :focus-visible { outline: 2px solid #5fd0bb; outline-offset: 2px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icone.png" alt="">
+  <div id="found" hidden>
+    <h1>Tu es invité dans un lobby</h1>
+    <p>Ton navigateur demande s'il peut ouvrir AP Hub : accepte, puis clique sur « Rejoindre ».</p>
+    <p class="code" id="code"></p>
+    <a class="open" id="open">Ouvrir AP Hub</a><button id="copy" type="button">Copier le code</button>
+    <p class="help">Rien ne s'ouvre ? <a href="https://github.com/FabioBnt/ap-hub-releases/releases/latest">Installe AP Hub ou mets-le à jour</a>, puis reviens sur ce lien. Tu peux aussi écrire le code dans AP Hub, là où on rejoint un lobby.</p>
+  </div>
+  <div id="lost">
+    <h1>Il manque le code du lobby</h1>
+    <p>Ce lien n'est pas complet. Demande-le de nouveau à qui te l'a envoyé.</p>
+    <p class="help"><a href="https://github.com/FabioBnt/ap-hub-releases/releases/latest">Télécharger AP Hub</a></p>
+  </div>
+</main>
+<script>
+  // le code est après le # : il reste dans le navigateur, GitHub ne le reçoit pas
+  const code = location.hash.slice(1).toUpperCase();
+  if (/^([A-Z0-9]{4}-){2}[A-Z0-9]{4}$/.test(code)) {
+    const $ = (id) => document.getElementById(id);
+    $("found").hidden = false;
+    $("lost").hidden = true;
+    $("code").textContent = code;
+    $("open").href = "ap-hub://lobby/" + code;
+    $("copy").onclick = () => navigator.clipboard.writeText(code).then(() => ($("copy").textContent = "Copié"));
+    addEventListener("load", () => $("open").click());
+  }
+  addEventListener("hashchange", () => location.reload());
+</script>
+</body>
+</html>

@@ -31,9 +31,15 @@ Ces fonctions sont facultatives et arrivent avec la version 1.4.0. Un lobby réu
 **Dans un lobby :**
 
 - les personnes qui ont le code voient ton pseudo, ta photo de profil et qui est l'hôte. Discord ferme le lobby quelques minutes après le départ de la dernière ;
+- tant que « Afficher ma partie sur Discord » est activé, ton profil Discord montre que tu es dans un lobby et combien vous êtes, jamais son code. Les personnes qui voient ton profil peuvent alors demander à te rejoindre. Discord ne donne le code qu'aux personnes que toi ou un autre membre invitez ou acceptez (à partir de la version qui suit la 1.4.0) ;
+- si tu invites un ami, ou demandes à rejoindre le sien, Discord lui envoie un message privé depuis ton compte ;
 - ton fichier joueur (ton nom en jeu, ton jeu et tes options) ne part que si tu cliques sur « Envoyer ». Il va à l'hôte seul, en message privé Discord envoyé depuis ton compte, et reste dans votre conversation, où tu peux le supprimer ;
 - AP Hub regarde, sur ton PC, les messages privés que tu reçois, pour y trouver les fichiers joueurs envoyés par AP Hub depuis un membre du lobby. Il ne garde et ne transmet rien des autres messages. Hors d'un lobby, il n'en regarde aucun ;
 - si tu es l'hôte, les fichiers reçus sont rangés avec tes fichiers joueurs, sur ton PC.
+
+**Lien d'invitation.** Il ouvre une page hébergée par GitHub, qui voit ton adresse IP comme tout site. Le code du lobby reste dans ton navigateur : la page le passe à AP Hub, elle ne l'envoie à personne.
+
+**Ouvrir AP Hub depuis Discord.** AP Hub indique à Discord, sur ton PC, comment le démarrer, pour qu'un clic sur « Rejoindre » l'ouvre. Discord peut aussi te proposer de lier ton compte à AP Hub : rien n'est lu sur ton compte tant que tu n'as pas accepté.
 
 **Dans un salon.** Si tu donnes le lien d'un salon Discord (webhook), ton fichier y est publié et les personnes qui ont accès au salon le voient. Ce lien reste sur ton PC.
 
