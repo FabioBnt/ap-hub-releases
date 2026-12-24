@@ -1,6 +1,6 @@
 # Confidentialité d'AP Hub
 
-Mise à jour : 24 décembre 2026 (lobby et envoi d'un fichier joueur, à partir de la version 1.4.0).
+Mise à jour : 24 décembre 2026 (lobby et envoi d'un fichier joueur, à partir de la version 1.4.0 ; pseudo Discord affiché dans « Profil », à partir de la version suivante).
 
 AP Hub est un logiciel gratuit, fait par [FabioBnt](https://github.com/FabioBnt). C'est un projet de fan non officiel : il n'est lié ni à Archipelago, ni à Discord.
 
@@ -16,7 +16,7 @@ Si tu te connectes, AP Hub lit sur ton PC :
 - la liste de tes amis Discord : identifiant, pseudo, photo de profil et état (en ligne, absent, ne pas déranger, hors ligne) ;
 - la partie que tes amis affichent avec AP Hub : le jeu et l'avancement.
 
-Ces informations servent uniquement à afficher ta liste d'amis. Elles viennent directement de Discord et ne sont transmises à personne. La liste n'est pas enregistrée dans un fichier : elle disparaît quand tu fermes AP Hub. Les photos peuvent rester un moment dans le cache d'affichage, comme dans un navigateur.
+Ces informations servent uniquement à afficher ta liste d'amis et, dans « Profil », ton pseudo Discord tant que tu n'en as pas écrit un autre. Ce pseudo n'est pas enregistré dans ton profil ni dans sa copie, et il disparaît de « Profil » si tu te déconnectes de Discord. Toutes ces informations viennent directement de Discord et ne sont transmises à personne. La liste n'est pas enregistrée dans un fichier : elle disparaît quand tu fermes AP Hub. Les photos peuvent rester un moment dans le cache d'affichage, comme dans un navigateur.
 
 AP Hub ne demande pas ton adresse e-mail. Il ne regarde tes messages privés que pendant que tu es dans un lobby (voir plus bas).
 
