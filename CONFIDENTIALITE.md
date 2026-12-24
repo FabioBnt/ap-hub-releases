@@ -1,6 +1,6 @@
 # Confidentialité d'AP Hub
 
-Mise à jour : 23 décembre 2026.
+Mise à jour : 24 décembre 2026 (lobby et envoi d'un fichier joueur, à partir de la version 1.4.0).
 
 AP Hub est un logiciel gratuit, fait par [FabioBnt](https://github.com/FabioBnt). C'est un projet de fan non officiel : il n'est lié ni à Archipelago, ni à Discord.
 
@@ -18,9 +18,24 @@ Si tu te connectes, AP Hub lit sur ton PC :
 
 Ces informations servent uniquement à afficher ta liste d'amis. Elles viennent directement de Discord et ne sont transmises à personne. La liste n'est pas enregistrée dans un fichier : elle disparaît quand tu fermes AP Hub. Les photos peuvent rester un moment dans le cache d'affichage, comme dans un navigateur.
 
-AP Hub ne lit pas tes messages et ne demande pas ton adresse e-mail.
+AP Hub ne demande pas ton adresse e-mail. Il ne regarde tes messages privés que pendant que tu es dans un lobby (voir plus bas).
 
 **Ce qui est gardé :** un jeton de connexion, sur ton PC, pour ne pas te redemander l'accès à chaque démarrage. Sous Windows, il est chiffré avec ta session. AP Hub n'a jamais ton mot de passe Discord.
+
+## Lobby et envoi d'un fichier joueur
+
+Ces fonctions sont facultatives et arrivent avec la version 1.4.0. Un lobby réunit les joueurs d'une partie à venir, pour que chacun envoie son fichier joueur à l'hôte.
+
+**Autorisation.** La première fois, Discord te demande un droit de plus que pour la liste d'amis : rejoindre des lobbies et échanger des messages privés. Sans ton accord, le reste d'AP Hub marche comme avant.
+
+**Dans un lobby :**
+
+- les personnes qui ont le code voient ton pseudo, ta photo de profil et qui est l'hôte. Discord ferme le lobby quelques minutes après le départ de la dernière ;
+- ton fichier joueur (ton nom en jeu, ton jeu et tes options) ne part que si tu cliques sur « Envoyer ». Il va à l'hôte seul, en message privé Discord envoyé depuis ton compte, et reste dans votre conversation, où tu peux le supprimer ;
+- AP Hub regarde, sur ton PC, les messages privés que tu reçois, pour y trouver les fichiers joueurs envoyés par AP Hub depuis un membre du lobby. Il ne garde et ne transmet rien des autres messages. Hors d'un lobby, il n'en regarde aucun ;
+- si tu es l'hôte, les fichiers reçus sont rangés avec tes fichiers joueurs, sur ton PC.
+
+**Dans un salon.** Si tu donnes le lien d'un salon Discord (webhook), ton fichier y est publié et les personnes qui ont accès au salon le voient. Ce lien reste sur ton PC.
 
 ## Ta partie sur ton profil Discord
 
@@ -39,7 +54,7 @@ Le développeur ne possède aucune copie de tes données, il n'a donc rien d'aut
 
 ## Le reste d'AP Hub
 
-Tes parties, réglages, fichiers joueurs, profil et succès restent sur ton PC, et dans le dossier de copie si tu en choisis un.
+Tes parties, réglages, fichiers joueurs, profil et succès restent sur ton PC, et dans le dossier de copie si tu en choisis un. Un fichier joueur n'en sort que quand tu l'envoies ou héberges une partie avec lui.
 
 Pour fonctionner, AP Hub se connecte directement à d'autres services, qui voient alors ton adresse IP, comme quand tu visites un site :
 
