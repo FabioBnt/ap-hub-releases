@@ -1,6 +1,6 @@
 # Confidentialité d'AP Hub
 
-Mise à jour : 24 décembre 2026 (lobby et envoi d'un fichier joueur, à partir de la version 1.4.0 ; pseudo Discord affiché dans « Profil », à partir de la version suivante).
+Mise à jour : 24 décembre 2026 (lobby et envoi d'un fichier joueur, à partir de la version 1.4.0 ; pseudo Discord affiché dans « Profil » et adresse de la partie transmise au lobby, à partir de la version suivante).
 
 AP Hub est un logiciel gratuit, fait par [FabioBnt](https://github.com/FabioBnt). C'est un projet de fan non officiel : il n'est lié ni à Archipelago, ni à Discord.
 
@@ -35,7 +35,8 @@ Ces fonctions sont facultatives et arrivent avec la version 1.4.0. Un lobby réu
 - si tu invites un ami, ou demandes à rejoindre le sien, Discord lui envoie un message privé depuis ton compte ;
 - ton fichier joueur (ton nom en jeu, ton jeu et tes options) ne part que si tu cliques sur « Envoyer ». Il va à l'hôte seul, en message privé Discord envoyé depuis ton compte, et reste dans votre conversation, où tu peux le supprimer ;
 - AP Hub regarde, sur ton PC, les messages privés que tu reçois, pour y trouver les fichiers joueurs envoyés par AP Hub depuis un membre du lobby. Il ne garde et ne transmet rien des autres messages. Hors d'un lobby, il n'en regarde aucun ;
-- si tu es l'hôte, les fichiers reçus sont rangés avec tes fichiers joueurs, sur ton PC.
+- si tu es l'hôte, les fichiers reçus sont rangés avec tes fichiers joueurs, sur ton PC ;
+- si tu es l'hôte et que tu ouvres la partie, son adresse est transmise par Discord aux membres du lobby, pour qu'ils puissent la rejoindre : le lien de la room sur archipelago.gg ou, si la partie tourne sur ton PC, **l'adresse IP publique de ton PC** et le port du serveur. AP Hub ne transmet jamais le mot de passe de la partie. L'adresse disparaît du lobby quand tu le quittes (à partir de la version qui suit la 1.4.0).
 
 **Lien d'invitation.** Il ouvre une page hébergée par GitHub, qui voit ton adresse IP comme tout site. Le code du lobby reste dans ton navigateur : la page le passe à AP Hub, elle ne l'envoie à personne.
 
