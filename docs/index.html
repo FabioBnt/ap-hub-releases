@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Hub, un launcher pour Archipelago</title>
+<meta name="description" content="Tes parties Archipelago au même endroit : lobby, génération, client, carte du tracker et mods. Gratuit, pour Windows et Linux.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fabiobnt.github.io/ap-hub-releases/">
+<meta property="og:title" content="AP Hub">
+<meta property="og:description" content="Tes parties Archipelago, au même endroit. Gratuit, pour Windows et Linux.">
+<meta property="og:image" content="https://fabiobnt.github.io/ap-hub-releases/img/apercu.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1a24">
+<link rel="icon" href="img/icone.png">
+<style>
+  @font-face { font-family: Pixelify; src: url(img/pixelify-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0f1a24; color: #e8f0f2; font: 17px/1.55 system-ui, "Segoe UI", sans-serif; overflow-x: clip; }
+  h1, h2 { margin: 0; font-family: Pixelify, system-ui, sans-serif; line-height: 1.05; text-wrap: balance; font-variant-ligatures: no-common-ligatures; }
+  h1 { font-size: clamp(64px, 11vw, 128px); text-shadow: 0 6px 0 #050b11; }
+  h2 { font-size: clamp(30px, 4vw, 44px); }
+  h3 { margin: 0; font-size: 17px; }
+  p { margin: 0; text-wrap: pretty; }
+  a { color: #5fd0bb; }
+  img, video { display: block; max-width: 100%; height: auto; }
+  :focus-visible { outline: 3px solid #5fd0bb; outline-offset: 3px; }
+  .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+
+  .hero { position: relative; padding: clamp(36px, 6vw, 72px) 0 0; text-align: center; background: linear-gradient(#0b1a26 0 0) bottom / 100% 40% no-repeat; }
+  .sky { position: absolute; inset: 0 0 auto; width: 100%; height: clamp(520px, 62vw, 760px); max-width: none; object-fit: cover; image-rendering: pixelated; }
+  .hero .wrap { position: relative; }
+  .lead { margin: 14px auto 26px; max-width: 34ch; font-size: clamp(20px, 2.4vw, 26px); font-weight: 600; line-height: 1.3; text-wrap: balance; text-shadow: 0 2px 0 #050b11; }
+  .get { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .key { display: inline-block; padding: 13px 24px; border-radius: 10px; font-weight: 700; text-decoration: none; background: #1a2d3c; border: 1px solid #3d5c74; color: #e8f0f2; box-shadow: 0 5px 0 #050b11; }
+  .key:hover { filter: brightness(1.12); }
+  .key:active { transform: translateY(4px); box-shadow: 0 1px 0 #050b11; }
+  .key.main { background: #f2b544; border-color: #f2b544; color: #2a1a03; box-shadow: 0 5px 0 #a8741a; }
+  video { width: 100%; margin-top: clamp(32px, 5vw, 56px); aspect-ratio: 16 / 9; border: 2px solid #2f4a60; border-radius: 14px; background: #08121c; }
+
+  .story { display: grid; gap: clamp(64px, 9vw, 120px); padding-block: clamp(64px, 9vw, 120px); }
+  .row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .row:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+  .row:nth-child(even) .say { order: 2; }
+  .say p { margin-top: 14px; color: #b4c5d0; }
+  .shot { border: 2px solid #213648; border-radius: 12px; }
+  .wide { text-align: center; }
+  .wide .say p { max-width: 62ch; margin-inline: auto; }
+  .wide .shot { width: 100%; margin-top: 32px; }
+
+  .more { background: #0a121a; padding-block: clamp(56px, 7vw, 88px); }
+  .more ul { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px 40px; }
+  .more li p { margin-top: 4px; color: #b4c5d0; font-size: 16px; }
+
+  .start { padding-block: clamp(56px, 8vw, 96px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 32px 56px; }
+  .start ol { margin: 18px 0 0; padding-left: 22px; }
+  .start li + li { margin-top: 10px; }
+  .start p { margin-top: 14px; color: #b4c5d0; }
+  footer { border-top: 1px solid #213648; padding: 28px 0 40px; color: #9db1be; font-size: 15px; }
+  footer p + p { margin-top: 8px; }
+  @media (max-width: 760px) {
+    .row, .row:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
+    .row:nth-child(even) .say { order: 0; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="sky" src="img/archipel.svg" alt="">
+  <div class="wrap">
+    <h1>AP Hub</h1>
+    <p class="lead">Tes parties Archipelago, au même endroit, de l'invitation à l'objectif.</p>
+    <div class="get">
+      <a class="key main" href="https://github.com/FabioBnt/ap-hub-releases/releases/latest">Télécharger pour Windows ou Linux</a>
+      <a class="key" href="https://github.com/FabioBnt/ap-hub-releases">Voir sur GitHub</a>
+    </div>
+    <video controls muted playsinline preload="metadata" poster="img/affiche.webp" src="img/ap-hub.mp4" aria-label="AP Hub en une minute : les parties en cours, un lobby, la génération, la carte, un mod installé et les thèmes. Sans son."></video>
+  </div>
+</header>
+
+<main>
+  <div class="wrap story">
+    <section class="row">
+      <div class="say">
+        <h2>À quoi je joue ce soir ?</h2>
+        <p>Toutes tes parties sur une page, avec ton avancement et les objets qu'on attend de ton monde. Celle où tu débloques le plus de joueurs passe en premier, celles où tu es bloqué passent après.</p>
+      </div>
+      <img class="shot" src="img/parties.webp" width="1734" height="1098" alt="Mes parties : trois parties en cours ou terminées, celle de Hollow Knight est conseillée car elle débloque trois joueurs.">
+    </section>
+    <section class="row">
+      <div class="say">
+        <h2>Monter une partie sans courir après les fichiers</h2>
+        <p>Une ligne par joueur dit qui est prêt. Tes amis t'envoient leur fichier depuis le lobby Discord, Archipelago le vérifie, puis tu génères et tu ouvres la partie, sur archipelago.gg ou sur ton PC.</p>
+      </div>
+      <img class="shot" src="img/joueurs.webp" width="1734" height="1098" loading="lazy" alt="Nouvelle partie : quatre joueurs prêts, un code de lobby et le bouton Générer la partie.">
+    </section>
+    <section class="wide">
+      <div class="say">
+        <h2>La carte du tracker, sans ouvrir PopTracker</h2>
+        <p>Pour les jeux qui ont un pack PopTracker, la carte s'ouvre dans AP Hub et suit la partie toute seule, avec l'activité et la discussion à côté.</p>
+      </div>
+      <img class="shot" src="img/carte.webp" width="1734" height="1098" loading="lazy" alt="Carte de A Short Hike avec les lieux accessibles en vert, les objets reçus à gauche et l'activité de la partie à droite.">
+    </section>
+    <section class="row">
+      <div class="say">
+        <h2>Le mod de ton jeu, installé pour toi</h2>
+        <p>AP Hub sait ce que demandent plus de 300 jeux : chargeur de mods, mod, émulateur. Il installe ce qu'il peut, dans la version qui va avec ton apworld, et te guide pour le reste.</p>
+      </div>
+      <img class="shot" src="img/mods.webp" width="1734" height="1098" loading="lazy" alt="Fiche de TUNIC dans la bibliothèque : BepInEx et le mod Archipelago sont en place.">
+    </section>
+    <section class="row">
+      <div class="say">
+        <h2>Sept thèmes</h2>
+        <p>Dont un clair et un à contraste élevé. Un clic l'applique partout, mini-fenêtre comprise.</p>
+      </div>
+      <img class="shot" src="img/themes.webp" width="1734" height="1098" loading="lazy" alt="Réglages : sept thèmes en miniature, le thème Volcan est appliqué.">
+    </section>
+  </div>
+
+  <section class="more">
+    <div class="wrap">
+      <h2>Et aussi</h2>
+      <ul>
+        <li><h3>Catalogue d'apworlds</h3><p>Installer, mettre à jour ou changer de version, avec vérification de l'empreinte de chaque fichier.</p></li>
+        <li><h3>Éditeur de YAML</h3><p>Un formulaire par jeu ou le texte brut. Tes commentaires et l'ordre des options sont gardés.</p></li>
+        <li><h3>Mini-fenêtre</h3><p>Lieux accessibles, objets attendus et discussion, au premier plan pendant que tu joues.</p></li>
+        <li><h3>Récifs</h3><p>Bloqué ? Un petit démineur te donne un vrai indice sur ton monde à chaque victoire.</p></li>
+        <li><h3>Film de la partie</h3><p>À la fin, une frise montre qui a envoyé quoi à qui, à garder ou à partager.</p></li>
+        <li><h3>Profil et 52 succès</h3><p>Tes statistiques, partie après partie, gardées sur ton PC.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap start">
+    <section>
+      <h2>Pour commencer</h2>
+      <ol>
+        <li><a href="https://github.com/FabioBnt/ap-hub-releases/releases/latest">Télécharge la dernière version</a> : le <code>.exe</code> pour Windows, le <code>.rpm</code> pour Fedora et Nobara.</li>
+        <li>Ouvre AP Hub. Il trouve ton Archipelago, ou l'installe si tu ne l'as pas.</li>
+        <li>Colle le lien d'une room, ou organise ta partie.</li>
+      </ol>
+      <p>Windows peut afficher un avertissement au premier lancement, car l'installateur n'a pas de certificat payant.</p>
+    </section>
+    <section>
+      <h2>Et ton Archipelago ?</h2>
+      <p>AP Hub ne le remplace pas : il pilote ton installation officielle pour générer, héberger et lancer les clients. Tes fichiers restent à leur place.</p>
+      <p>AP Hub n'a ni compte, ni publicité, ni mesure d'audience. Les fonctions Discord sont facultatives, et le lobby est encore un prototype. <a href="https://github.com/FabioBnt/ap-hub-releases/blob/main/CONFIDENTIALITE.md">Lire la page de confidentialité</a></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Projet de fan non officiel, sans lien avec l'équipe d'<a href="https://archipelago.gg">Archipelago</a>. Les jeux cités appartiennent à leurs auteurs.</p>
+    <p>Carte montrée : <a href="https://github.com/chandler05/shorthike-archipelago-poptracker">pack A Short Hike de Chandler</a>. Police des titres : <a href="https://github.com/eifetx/Pixelify-Sans">Pixelify Sans</a> (<a href="img/pixelify-sans-OFL.txt">OFL</a>).</p>
+    <p>Style visuel inspiré en partie de <a href="https://github.com/souldewapp/souldew">souldew</a>, sans lien avec ses auteurs.</p>
+  </div>
+</footer>
+</body>
+</html>
