@@ -58,6 +58,10 @@ Windows peut afficher un avertissement au premier lancement, car l'installateur 
 
 [Ouvre une issue](https://github.com/FabioBnt/ap-hub-releases/issues), avec la version d'AP Hub et le jeu concerné. Ce dépôt contient les versions publiées, pas le code source.
 
+## Conditions
+
+AP Hub est gratuit, pour un usage personnel. Il est fourni sans garantie.
+
 ---
 
 <sub>Carte montrée : [pack A Short Hike de Chandler](https://github.com/chandler05/shorthike-archipelago-poptracker). Police des titres : [Pixelify Sans](https://github.com/eifetx/Pixelify-Sans) (OFL). Style visuel inspiré en partie de [souldew](https://github.com/souldewapp/souldew), sans lien avec ses auteurs. Les jeux cités appartiennent à leurs auteurs.</sub>
