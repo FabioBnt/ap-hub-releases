@@ -16,12 +16,24 @@ AP Hub est un launcher gratuit pour [Archipelago](https://archipelago.gg), le ra
 
 ## Ce qu'il fait
 
-| | |
-|:--|:--|
-| ![Mes parties](docs/img/parties.webp) | **À quoi je joue ce soir ?**<br>Toutes tes parties, ton avancement et ce que les autres attendent de toi. Celle où tu débloques le plus de joueurs passe en premier. |
-| ![Les joueurs](docs/img/joueurs.webp) | **Monter une partie**<br>Tu vois qui est prêt. Tes amis envoient leur fichier depuis le lobby Discord (prototype), Archipelago le vérifie, puis tu génères et tu ouvres la partie, sur archipelago.gg ou sur ton PC. |
-| ![La carte](docs/img/carte.webp) | **La carte dans l'app**<br>Pour les jeux qui ont un pack PopTracker, elle suit la partie toute seule, avec l'activité et la discussion à côté. |
-| ![Les mods](docs/img/mods.webp) | **Les mods**<br>AP Hub sait ce que demandent plus de 300 jeux. Il installe ce qu'il peut, et te guide pour le reste. |
+<table>
+<tr>
+<td width="55%"><img src="docs/img/parties.webp" alt="Mes parties" width="100%"></td>
+<td><b>À quoi je joue ce soir ?</b><br>Toutes tes parties, ton avancement et ce que les autres attendent de toi. Celle où tu débloques le plus de joueurs passe en premier.</td>
+</tr>
+<tr>
+<td width="55%"><img src="docs/img/joueurs.webp" alt="Les joueurs" width="100%"></td>
+<td><b>Monter une partie</b><br>Tu vois qui est prêt. Tes amis envoient leur fichier depuis le lobby Discord (prototype), Archipelago le vérifie, puis tu génères et tu ouvres la partie, sur archipelago.gg ou sur ton PC.</td>
+</tr>
+<tr>
+<td width="55%"><img src="docs/img/carte.webp" alt="La carte" width="100%"></td>
+<td><b>La carte dans l'app</b><br>Pour les jeux qui ont un pack PopTracker, elle suit la partie toute seule, avec l'activité et la discussion à côté.</td>
+</tr>
+<tr>
+<td width="55%"><img src="docs/img/mods.webp" alt="Les mods" width="100%"></td>
+<td><b>Les mods</b><br>AP Hub sait ce que demandent plus de 300 jeux. Il installe ce qu'il peut, et te guide pour le reste.</td>
+</tr>
+</table>
 
 Et aussi :
 
