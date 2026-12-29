@@ -1,10 +1,10 @@
 # Confidentialité d'AP Hub
 
-Mise à jour : 29 décembre 2026 (sauvegarde en ligne du profil, à partir de la version 1.9.0 ; montrer son jeu aux autres joueurs, à partir de la version qui suit la 1.7.1 ; lobby et envoi d'un fichier joueur, à partir de la version 1.4.0 ; pseudo Discord affiché dans « Profil » et adresse de la partie transmise au lobby, à partir de la version 1.5.0).
+Mise à jour : 29 décembre 2026 (profil montré aux amis, à partir de la version 1.10.0 ; sauvegarde en ligne du profil, à partir de la version 1.9.0 ; montrer son jeu aux autres joueurs, à partir de la version qui suit la 1.7.1 ; lobby et envoi d'un fichier joueur, à partir de la version 1.4.0 ; pseudo Discord affiché dans « Profil » et adresse de la partie transmise au lobby, à partir de la version 1.5.0).
 
 AP Hub est un logiciel gratuit, fait par [FabioBnt](https://github.com/FabioBnt). C'est un projet de fan non officiel : il n'est lié ni à Archipelago, ni à Discord.
 
-**En bref : AP Hub marche sans compte et ne garde rien en ligne, sauf ton profil si tu actives sa sauvegarde en ligne. Rien n'est vendu, et il n'y a ni publicité ni mesure d'audience.**
+**En bref : AP Hub marche sans compte et ne garde rien en ligne, sauf ton profil si tu actives sa sauvegarde en ligne, et ce que tu choisis d'en montrer à tes amis. Rien n'est vendu, et il n'y a ni publicité ni mesure d'audience.**
 
 ## Sauvegarde en ligne du profil
 
@@ -13,10 +13,19 @@ Facultative : elle arrive avec la version 1.9.0, rien ne part tant que tu ne l'a
 - **Ce qui est enregistré** : ton nom dans AP Hub ; pour chaque partie, le jeu, le nombre de joueurs, les dates, les compteurs et l'objectif ; tes succès ; ton identifiant Discord. Chaque partie est reconnue par une empreinte, qui ne contient ni l'adresse ni ton nom de joueur en clair.
 - **Ce qui n'est jamais envoyé** : l'adresse et le mot de passe des parties, tes noms de joueur, tes discussions, ta galerie. Ton e-mail n'est pas demandé à Discord.
 - **Où** : chez [Supabase](https://supabase.com/privacy), sur un serveur situé à Paris. Supabase garde aussi l'adresse IP et le type de logiciel de chaque connexion ouverte.
-- **Qui y a accès** : aucun autre joueur. Le développeur d'AP Hub, qui gère la base, peut techniquement y accéder.
+- **Qui y a accès** : aucun autre joueur, sauf si tu montres ton profil (voir plus bas). Le développeur d'AP Hub, qui gère la base, peut techniquement y accéder.
 - **Copies** : une copie chiffrée de la base est faite chaque semaine et gardée 30 jours chez GitHub.
 - **Sur ton PC** : la connexion est gardée pour ne pas te la redemander, chiffrée avec ta session sous Windows.
 - **Effacer** : Profil › Sauvegarde en ligne › « Effacer mes données en ligne » efface aussitôt ton compte et ton profil du serveur. Ils restent dans les copies chiffrées 30 jours au plus. Se déconnecter ou arrêter la synchro n'efface rien.
+
+## Montrer ton profil à tes amis
+
+Facultatif, à partir de la version 1.10.0, et demandé une seule fois : tant que tu n'as pas choisi, rien n'est montré et ta liste d'amis n'est pas envoyée.
+
+- **Ce qui est montré**, même quand tu es hors ligne : ton nom dans AP Hub, tes statistiques, tes jeux terminés et tes succès. Jamais tes succès cachés, ni le détail de tes parties.
+- **À qui** : à tes amis Discord qui montrent aussi le leur ; ou à tout joueur connecté qui a ton identifiant Discord, comme les membres de ton lobby ; ou à personne. Il n'y a ni liste, ni recherche, ni classement.
+- **Ta liste d'amis** : AP Hub envoie les identifiants Discord de tes amis au serveur, qui ne garde que ceux qui ont un compte AP Hub. Il ne dit à personne qui en a un, sauf entre amis qui se montrent leur profil. Si tu ouvres le profil d'un membre de ton lobby, son identifiant est envoyé, sans être gardé.
+- **Arrêter** : Profil › « Changer » › « Personne » efface aussitôt du serveur ce qui était montré et ta liste. Les copies chiffrées le gardent 30 jours au plus.
 
 ## Amis Discord
 
@@ -28,7 +37,7 @@ Si tu te connectes, AP Hub lit sur ton PC :
 - la liste de tes amis Discord : identifiant, pseudo, photo de profil et état (en ligne, absent, ne pas déranger, hors ligne) ;
 - la partie que tes amis affichent avec AP Hub : le jeu et l'avancement.
 
-Ces informations servent uniquement à afficher ta liste d'amis et, dans « Profil », ton pseudo Discord tant que tu n'en as pas écrit un autre. Ce pseudo n'est pas enregistré dans ton profil ni dans sa copie, et il disparaît de « Profil » si tu te déconnectes de Discord. Toutes ces informations viennent directement de Discord et ne sont transmises à personne. La liste n'est pas enregistrée dans un fichier : elle disparaît quand tu fermes AP Hub. Les photos peuvent rester un moment dans le cache d'affichage, comme dans un navigateur.
+Ces informations servent uniquement à afficher ta liste d'amis et, dans « Profil », ton pseudo Discord tant que tu n'en as pas écrit un autre. Ce pseudo n'est pas enregistré dans ton profil ni dans sa copie, et il disparaît de « Profil » si tu te déconnectes de Discord. Toutes ces informations viennent directement de Discord et ne sont transmises à personne, sauf les identifiants de tes amis si tu montres ton profil (voir plus haut). La liste n'est pas enregistrée dans un fichier : elle disparaît quand tu fermes AP Hub. Les photos peuvent rester un moment dans le cache d'affichage, comme dans un navigateur.
 
 AP Hub ne demande pas ton adresse e-mail. Il ne regarde tes messages privés que pour y trouver les fichiers joueurs des membres de ton lobby (voir plus bas).
 
