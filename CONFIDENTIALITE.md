@@ -1,10 +1,22 @@
 # Confidentialité d'AP Hub
 
-Mise à jour : 29 décembre 2026 (montrer son jeu aux autres joueurs, à partir de la version qui suit la 1.7.1 ; lobby et envoi d'un fichier joueur, à partir de la version 1.4.0 ; pseudo Discord affiché dans « Profil » et adresse de la partie transmise au lobby, à partir de la version 1.5.0).
+Mise à jour : 29 décembre 2026 (sauvegarde en ligne du profil, à partir de la version 1.9.0 ; montrer son jeu aux autres joueurs, à partir de la version qui suit la 1.7.1 ; lobby et envoi d'un fichier joueur, à partir de la version 1.4.0 ; pseudo Discord affiché dans « Profil » et adresse de la partie transmise au lobby, à partir de la version 1.5.0).
 
 AP Hub est un logiciel gratuit, fait par [FabioBnt](https://github.com/FabioBnt). C'est un projet de fan non officiel : il n'est lié ni à Archipelago, ni à Discord.
 
-**En bref : AP Hub n'a ni compte ni serveur. Le développeur ne reçoit aucune donnée sur toi. Rien n'est vendu, et il n'y a ni publicité ni mesure d'audience.**
+**En bref : AP Hub marche sans compte et ne garde rien en ligne, sauf ton profil si tu actives sa sauvegarde en ligne. Rien n'est vendu, et il n'y a ni publicité ni mesure d'audience.**
+
+## Sauvegarde en ligne du profil
+
+Facultative : elle arrive avec la version 1.9.0, rien ne part tant que tu ne l'as pas activée, et AP Hub marche entièrement sans elle.
+
+- **Ce qui est enregistré** : ton nom dans AP Hub ; pour chaque partie, le jeu, le nombre de joueurs, les dates, les compteurs et l'objectif ; tes succès ; ton identifiant Discord. Chaque partie est reconnue par une empreinte, qui ne contient ni l'adresse ni ton nom de joueur en clair.
+- **Ce qui n'est jamais envoyé** : l'adresse et le mot de passe des parties, tes noms de joueur, tes discussions, ta galerie. Ton e-mail n'est pas demandé à Discord.
+- **Où** : chez [Supabase](https://supabase.com/privacy), sur un serveur situé à Paris. Supabase garde aussi l'adresse IP et le type de logiciel de chaque connexion ouverte.
+- **Qui y a accès** : aucun autre joueur. Le développeur d'AP Hub, qui gère la base, peut techniquement y accéder.
+- **Copies** : une copie chiffrée de la base est faite chaque semaine et gardée 30 jours chez GitHub.
+- **Sur ton PC** : la connexion est gardée pour ne pas te la redemander, chiffrée avec ta session sous Windows.
+- **Effacer** : Profil › Sauvegarde en ligne › « Effacer mes données en ligne » efface aussitôt ton compte et ton profil du serveur. Ils restent dans les copies chiffrées 30 jours au plus. Se déconnecter ou arrêter la synchro n'efface rien.
 
 ## Amis Discord
 
@@ -67,16 +79,17 @@ Tu peux le faire toi-même, à tout moment :
 1. Dans « Amis Discord », clique sur « Se déconnecter de Discord ». Le jeton est supprimé de ton PC et AP Hub demande à Discord de l'annuler.
 2. Tu peux aussi retirer l'accès depuis Discord : « Paramètres utilisateur », puis « Applications autorisées ».
 
-Le développeur ne possède aucune copie de tes données, il n'a donc rien d'autre à effacer. Pour une question ou une demande de modification ou de suppression, [ouvre une demande ici](https://github.com/FabioBnt/ap-hub-releases/issues). Cette page est publique : n'y écris rien de personnel.
+Si tu as activé la sauvegarde en ligne, efface-la dans « Profil » avec « Effacer mes données en ligne ». Le développeur ne possède aucune autre donnée sur toi. Pour une question ou une demande de modification ou de suppression, [ouvre une demande ici](https://github.com/FabioBnt/ap-hub-releases/issues). Cette page est publique : n'y écris rien de personnel.
 
 ## Le reste d'AP Hub
 
-Tes parties, réglages, fichiers joueurs, profil et succès restent sur ton PC, et dans le dossier de copie si tu en choisis un. Un fichier joueur n'en sort que quand tu l'envoies ou héberges une partie avec lui.
+Tes parties, réglages, fichiers joueurs, profil et succès restent sur ton PC, et dans le dossier de copie si tu en choisis un. Seul ton profil part en ligne, si tu actives sa sauvegarde. Un fichier joueur n'en sort que quand tu l'envoies ou héberges une partie avec lui.
 
 Pour fonctionner, AP Hub se connecte directement à d'autres services, qui voient alors ton adresse IP, comme quand tu visites un site :
 
 - le serveur Archipelago de ta partie, qui reçoit ton nom de joueur, et archipelago.gg si la partie y est hébergée ;
 - GitHub et les sites qui hébergent les mondes, les trackers et les outils que tu télécharges, ainsi que les mises à jour d'AP Hub ;
+- Supabase, si tu actives la sauvegarde en ligne du profil ;
 - Wikipédia pour les jaquettes, que tu peux couper dans « Réglages », et le wiki d'Archipelago ;
 - Cloudflare (stun.cloudflare.com), et l'autre joueur, si tu montres ton jeu ou regardes le sien ;
 - Discord, si tu utilises les fonctions ci-dessus. Ses propres règles s'appliquent : [politique de confidentialité de Discord](https://discord.com/privacy).
