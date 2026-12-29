@@ -1,6 +1,6 @@
 # Confidentialité d'AP Hub
 
-Mise à jour : 24 décembre 2026 (lobby et envoi d'un fichier joueur, à partir de la version 1.4.0 ; pseudo Discord affiché dans « Profil » et adresse de la partie transmise au lobby, à partir de la version 1.5.0).
+Mise à jour : 29 décembre 2026 (montrer son jeu aux autres joueurs, à partir de la version qui suit la 1.7.1 ; lobby et envoi d'un fichier joueur, à partir de la version 1.4.0 ; pseudo Discord affiché dans « Profil » et adresse de la partie transmise au lobby, à partir de la version 1.5.0).
 
 AP Hub est un logiciel gratuit, fait par [FabioBnt](https://github.com/FabioBnt). C'est un projet de fan non officiel : il n'est lié ni à Archipelago, ni à Discord.
 
@@ -51,6 +51,15 @@ Quand tu joues, AP Hub peut montrer sur ton profil Discord le nom du jeu, ton av
 
 Tu peux couper cet affichage dans AP Hub, dans « Réglages ».
 
+## Montrer son jeu aux autres joueurs
+
+Cette fonction est facultative et arrive avec la version qui suit la 1.7.1. Rien n'est montré sans que tu le demandes. Tu choisis une fenêtre à chaque fois ; AP Hub ne capture qu'elle, sans le son, et seulement pendant que quelqu'un regarde. Rien n'est enregistré.
+
+- L'image va directement de ton PC à celui qui regarde, chiffrée. Elle ne passe par aucun serveur.
+- Pour se joindre, vos deux PC s'échangent leurs adresses IP : qui regarde peut connaître la tienne, et toi la sienne. Cet échange passe, chiffré, par le serveur Archipelago de la partie.
+- Pour connaître son adresse publique, chaque PC la demande à un service gratuit de Cloudflare (stun.cloudflare.com), qui ne reçoit ni image ni nom.
+- Tous les joueurs de la partie qui ont AP Hub peuvent regarder. Tu vois leurs noms et tu peux couper à tout moment.
+
 ## Supprimer tes données
 
 Tu peux le faire toi-même, à tout moment :
@@ -69,6 +78,7 @@ Pour fonctionner, AP Hub se connecte directement à d'autres services, qui voien
 - le serveur Archipelago de ta partie, qui reçoit ton nom de joueur, et archipelago.gg si la partie y est hébergée ;
 - GitHub et les sites qui hébergent les mondes, les trackers et les outils que tu télécharges, ainsi que les mises à jour d'AP Hub ;
 - Wikipédia pour les jaquettes, que tu peux couper dans « Réglages », et le wiki d'Archipelago ;
+- Cloudflare (stun.cloudflare.com), et l'autre joueur, si tu montres ton jeu ou regardes le sien ;
 - Discord, si tu utilises les fonctions ci-dessus. Ses propres règles s'appliquent : [politique de confidentialité de Discord](https://discord.com/privacy).
 
 ## Changements
