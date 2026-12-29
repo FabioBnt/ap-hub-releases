@@ -5,6 +5,7 @@
 <p align="center">
   <b><a href="https://github.com/FabioBnt/ap-hub-releases/releases/latest">Télécharger pour Windows ou Linux</a></b> ·
   <a href="https://fabiobnt.github.io/ap-hub-releases/">Voir la vidéo</a> ·
+  <a href="https://fabiobnt.github.io/ap-hub-releases/aide/">Wiki</a> ·
   <a href="CONFIDENTIALITE.md">Confidentialité</a>
 </p>
 
@@ -53,6 +54,10 @@ Et aussi :
 AP Hub trouve ton Archipelago, ou l'installe si tu ne l'as pas. Il ne le remplace pas : il pilote l'installation officielle. Ses propres mises à jour sont proposées dans l'app, et rien ne s'installe sans ton accord.
 
 Windows peut afficher un avertissement au premier lancement, car l'installateur n'a pas de certificat payant.
+
+## Apprendre
+
+Tu débutes avec Archipelago ? [Le principe en deux minutes](https://fabiobnt.github.io/ap-hub-releases/aide/principe/), puis ta première partie pas à pas. Tu connais déjà ? [Ce qui change avec AP Hub](https://fabiobnt.github.io/ap-hub-releases/aide/habitue/). Le reste, des commandes au vocabulaire, est dans le [wiki](https://fabiobnt.github.io/ap-hub-releases/aide/).
 
 ## Un bug, une idée ?
 
